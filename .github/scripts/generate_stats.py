@@ -107,7 +107,7 @@ def font_text():
 
 
 def font_head():
-    """Only the letters the section headings use."""
+    """Only the letters the section headings use (capitalised)."""
     return face("jbmono-head.woff2", 600)
 
 WIDTH = 620            # every graphic shares one column width
@@ -180,10 +180,14 @@ def streaks(days):
     return cur, best
 
 
+EXCLUDED_LANGUAGES = {"Jupyter Notebook"}   # notebook JSON swamps real code
+
+
 def languages(repos):
     by_size, by_repo = {}, {}
     for node in repos:
         edges = (node.get("languages") or {}).get("edges") or []
+        edges = [e for e in edges if e["node"]["name"] not in EXCLUDED_LANGUAGES]
         for e in edges:
             name = e["node"]["name"]
             by_size[name] = by_size.get(name, 0) + e["size"]
@@ -383,7 +387,7 @@ def draw_heading(word):
     H = 26
     text_end = len(word) * FS * 0.6 + 18
     p = [head(WIDTH, H, font=font_head())]
-    p.append(label(0, 18, word, FS, "e-f", extra=' font-weight="600"'))
+    p.append(label(0, 18, word.capitalize(), FS, "e-f", extra=' font-weight="600"'))
     p.append(f'<line x1="{text_end:.0f}" y1="12.5" x2="{WIDTH}" y2="12.5" '
              f'class="u-s" stroke-width="1"/>')
     p.append("</svg>")
