@@ -107,8 +107,8 @@ def font_text():
 
 
 def font_head():
-    """Only the letters the section headings use (capitalised)."""
-    return face("jbmono-head.woff2", 600)
+    """Bold basic latin, so the uppercase headings have every capital."""
+    return face("jbmono-600.woff2", 600)
 
 WIDTH = 620            # every graphic shares one column width
 LEFT = 34              # shared left inset, so stacked blocks line up
@@ -387,7 +387,7 @@ def draw_heading(word):
     H = 26
     text_end = len(word) * FS * 0.6 + 18
     p = [head(WIDTH, H, font=font_head())]
-    p.append(label(0, 18, word.capitalize(), FS, "e-f", extra=' font-weight="600"'))
+    p.append(label(0, 18, word.upper(), FS, "e-f", extra=' font-weight="600"'))
     p.append(f'<line x1="{text_end:.0f}" y1="12.5" x2="{WIDTH}" y2="12.5" '
              f'class="u-s" stroke-width="1"/>')
     p.append("</svg>")
